@@ -1,0 +1,67 @@
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/700.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../js';
+
+/* Colours and type from DESIGN.md. */
+@theme {
+    --font-sans: 'Mukta', ui-sans-serif, system-ui, sans-serif;
+
+    --color-leaf: #2F6B3C;
+    --color-leaf-dark: #245430;
+    --color-forest: #1E3527;
+    --color-forest-text: #D5E0D6;
+    --color-marigold: #E9A820;
+    --color-clay: #A4492A;
+    --color-paper: #F6F5F0;
+    --color-surface: #FFFFFF;
+    --color-line: #E2E0D7;
+    --color-ink: #1F2421;
+    --color-muted: #5A625B;
+    --color-warning: #7A5200;
+    --color-warning-bg: #FCF0D2;
+    --color-danger: #B3261E;
+    --color-info: #2A5D84;
+
+    /* Names shadcn/ui components expect, mapped onto the colours above. */
+    --color-background: var(--color-paper);
+    --color-foreground: var(--color-ink);
+    --color-card: var(--color-surface);
+    --color-card-foreground: var(--color-ink);
+    --color-popover: var(--color-surface);
+    --color-popover-foreground: var(--color-ink);
+    --color-primary: var(--color-leaf);
+    --color-primary-foreground: var(--color-surface);
+    --color-secondary: var(--color-paper);
+    --color-secondary-foreground: var(--color-ink);
+    --color-muted-foreground: var(--color-muted);
+    --color-accent: var(--color-paper);
+    --color-accent-foreground: var(--color-ink);
+    --color-destructive: var(--color-danger);
+    --color-border: var(--color-line);
+    --color-input: var(--color-line);
+    --color-ring: var(--color-leaf);
+    --color-sidebar: var(--color-forest);
+    --color-sidebar-foreground: var(--color-forest-text);
+    --color-sidebar-primary: var(--color-leaf);
+    --color-sidebar-primary-foreground: var(--color-surface);
+    --color-sidebar-accent: var(--color-leaf);
+    --color-sidebar-accent-foreground: var(--color-surface);
+    --color-sidebar-border: color-mix(in srgb, var(--color-forest-text) 20%, transparent);
+    --color-sidebar-ring: var(--color-marigold);
+}
+
+@layer base {
+    * { border-color: var(--color-line); }
+    [data-sidebar='sidebar'] :focus-visible { outline-color: var(--color-marigold); }
+    :focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 2px; }
+}
+
+@layer components {
+    .link { @apply inline-flex min-h-11 items-center gap-2 text-sm font-medium text-leaf hover:underline; }
+
+}
