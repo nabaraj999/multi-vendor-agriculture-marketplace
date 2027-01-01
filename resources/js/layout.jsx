@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Building2, ChevronsUpDown, LayoutDashboard, ListChecks, LogOut, PanelLeft, Sprout, Store, Tags, UserRound, Users, X } from 'lucide-react';
+import { Building2, ChevronsUpDown, LayoutDashboard, ListChecks, ClipboardList, LogOut, PanelLeft, Sprout, Store, Tags, UserRound, Users, X } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -16,13 +16,14 @@ import { useAuth } from './ui';
 const menus = {
     admin: [
         { to: '/admin', label: 'Overview', icon: LayoutDashboard },
-        { to: '/admin/cooperatives', label: 'Cooperatives', icon: Building2 },
+        { to: '/admin/cooperatives', label: 'Shops', icon: Building2 },
         { to: '/admin/users', label: 'Users', icon: Users },
         { to: '/admin/categories', label: 'Categories', icon: Tags },
         { to: '/admin/listings', label: 'Listings', icon: ListChecks },
     ],
     cooperative: [
         { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+        { to: '/orders', label: 'Orders', icon: ClipboardList },
         { to: '/listings', label: 'Listings', icon: ListChecks },
         { to: '/farmers', label: 'Farmers', icon: UserRound },
     ],
@@ -32,9 +33,9 @@ const menus = {
     ],
 };
 
-const roleNames = { admin: 'Administrator', cooperative: 'Cooperative staff', farmer: 'Farmer', buyer: 'Buyer' };
+const roleNames = { admin: 'Administrator', cooperative: 'Shop staff', farmer: 'Farmer', buyer: 'Buyer' };
 
-function useLogout() {
+export function useLogout() {
     const { setUser } = useAuth();
     const navigate = useNavigate();
 
@@ -43,15 +44,6 @@ function useLogout() {
         setUser(null);
         navigate('/');
     };
-}
-
-function Brand({ className = '' }) {
-    return (
-        <Link to="/" className={`inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap ${className}`}>
-            <Sprout size={20} aria-hidden="true" />
-            Agri Marketplace
-        </Link>
-    );
 }
 
 /** Menu items under their headings: the overview alone, everything else below it. */
@@ -175,37 +167,5 @@ export function AppLayout({ children }) {
                 <div className="mx-auto w-full max-w-[1200px] px-4 py-6 md:px-6">{children}</div>
             </SidebarInset>
         </SidebarProvider>
-    );
-}
-
-/** Public pages and buyers: top bar only. */
-export function PublicLayout({ children }) {
-    const { user } = useAuth();
-    const logout = useLogout();
-
-    return (
-        <div className="min-h-dvh">
-            <header className="border-b border-line bg-surface">
-                <nav aria-label="Main" className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 md:px-6">
-                    <Brand className="mr-auto text-lg text-forest" />
-                    {user?.role === 'admin' && <NavLink to="/admin" className="link">Admin</NavLink>}
-                    {user && user.role !== 'admin' && menus[user.role]?.map(({ to, label }) => (
-                        <NavLink key={to} to={to} end className="link">{label}</NavLink>
-                    ))}
-                    {user ? (
-                        <>
-                            <span className="text-sm text-muted">{user.name} ({roleNames[user.role]})</span>
-                            <Button type="button" variant="outline" onClick={logout}>Log out</Button>
-                        </>
-                    ) : (
-                        <>
-                            <NavLink to="/login" className="link">Log in</NavLink>
-                            <Button asChild><Link to="/register">Register</Link></Button>
-                        </>
-                    )}
-                </nav>
-            </header>
-            <main className="mx-auto max-w-[1200px] px-4 py-6 md:px-6">{children}</main>
-        </div>
     );
 }

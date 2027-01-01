@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\Rules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -23,8 +24,8 @@ class FarmerController extends Controller
         $staff = $this->staff($request);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'phone' => ['required', 'string', 'max:20'],
-        ]);
+            'phone' => ['required', 'string', Rules::PHONE],
+        ], Rules::messages());
 
         return response()->json(User::create($data + [
             'role' => 'farmer',
@@ -45,7 +46,7 @@ class FarmerController extends Controller
 
     private function staff(Request $request): User
     {
-        abort_unless($request->user()->isApprovedStaff(), 403, 'Your cooperative is awaiting approval.');
+        abort_unless($request->user()->isApprovedStaff(), 403, 'Your shop is awaiting approval.');
 
         return $request->user();
     }

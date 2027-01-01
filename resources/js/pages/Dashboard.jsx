@@ -39,7 +39,7 @@ function Farmer() {
         <Overview listings={listings}
             notice={user.verified_at
                 ? <Calm>You are verified. Buyers can see your produce.</Calm>
-                : <Notice title="Your cooperative has not verified you yet" />} />
+                : <Notice title="Your shop has not verified you yet" />} />
     );
 }
 

@@ -28,8 +28,13 @@ function Manage({ isStaff }) {
     const [confirm, setConfirm] = useState(null);
 
     async function save(values) {
-        if (editing.id) await api.put(`/my-products/${editing.id}`, values);
-        else await api.post('/my-products', values);
+        // Sent as form data so a photo can go with it.
+        const body = new FormData();
+        Object.entries(values).forEach(([name, value]) => {
+            if (name !== 'image' || value.size > 0) body.append(name, value);
+        });
+        if (editing.id) body.append('_method', 'PUT');
+        await api.post(editing.id ? `/my-products/${editing.id}` : '/my-products', body);
         listings.reload();
     }
 
@@ -48,7 +53,7 @@ function Manage({ isStaff }) {
                 <Button onClick={() => setEditing({})}><Plus aria-hidden="true" /> Add listing</Button>
             </PageHeader>
             {!isStaff && !user.verified_at && (
-                <p className="rounded-lg border border-marigold bg-warning-bg p-4 text-sm text-warning">Buyers will see your listings after your cooperative verifies you.</p>
+                <p className="rounded-lg border border-marigold bg-warning-bg p-4 text-sm text-warning">Buyers will see your listings after your shop verifies you.</p>
             )}
             <ErrorText>{error}</ErrorText>
             <Panel>
@@ -112,6 +117,10 @@ function ListingFields({ listing, isStaff }) {
                 </Field>
             </div>
             <Field label="Price per unit (Rs.)"><Input type="number" step="0.01" min="0.01" name="price" required defaultValue={listing.price} /></Field>
+            <Field label={listing.image_url ? 'Replace photo (JPG, PNG or WebP, up to 2 MB)' : 'Photo (JPG, PNG or WebP, up to 2 MB)'}>
+                {listing.image_url && <img src={listing.image_url} alt="Current photo" className="mb-2 size-20 rounded-md object-cover" />}
+                <Input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
+            </Field>
             <Field label="Harvest date"><Input type="date" name="harvest_date" defaultValue={listing.harvest_date ?? ''} /></Field>
             <Field label="Description"><Textarea name="description" rows="3" defaultValue={listing.description ?? ''} /></Field>
         </>

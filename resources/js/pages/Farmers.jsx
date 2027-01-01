@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { api } from '../api';
-import { ErrorText, Field, useAuth, useFetch } from '../ui';
+import { ErrorText, Field, PhoneInput, useAuth, useFetch } from '../ui';
 import { DataTable, Empty, FormDialog, Initials, PageHeader, Panel, State, Status, count, number, useAction } from '../shared';
 import { NotApproved } from './common';
 
@@ -70,7 +70,7 @@ function Members() {
             <FormDialog open={adding} onClose={() => setAdding(false)} onSubmit={add} title="Add a farmer" submitLabel="Add farmer"
                 description="For members who do not use a smartphone. You list produce for them.">
                 <Field label="Full name"><Input name="name" required /></Field>
-                <Field label="Phone"><Input type="tel" name="phone" required /></Field>
+                <Field label="Phone"><PhoneInput required /></Field>
             </FormDialog>
         </div>
     );

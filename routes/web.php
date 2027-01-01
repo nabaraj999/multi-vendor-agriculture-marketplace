@@ -4,7 +4,9 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\FarmerController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RejectSuspended;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +15,9 @@ Route::prefix('api')->group(function () {
     Route::get('me', [AuthController::class, 'me']);
     Route::get('categories', [CatalogController::class, 'categories']);
     Route::get('cooperatives', [CatalogController::class, 'cooperatives']);
+    Route::get('cooperatives/{id}', [CatalogController::class, 'cooperative'])->whereNumber('id');
     Route::get('products', [CatalogController::class, 'products']);
+    Route::get('products/{id}', [CatalogController::class, 'product'])->whereNumber('id');
 
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('register', [AuthController::class, 'register']);
@@ -22,6 +26,13 @@ Route::prefix('api')->group(function () {
 
     Route::middleware(['auth', RejectSuspended::class])->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
+        Route::put('profile', [ProfileController::class, 'update']);
+
+        Route::post('orders', [OrderController::class, 'store'])->middleware('role:buyer');
+        Route::middleware('role:buyer,cooperative')->group(function () {
+            Route::get('orders', [OrderController::class, 'index']);
+            Route::post('orders/{order}/status', [OrderController::class, 'status']);
+        });
 
         Route::middleware('role:farmer,cooperative')->group(function () {
             Route::apiResource('my-products', ProductController::class)
@@ -38,6 +49,8 @@ Route::prefix('api')->group(function () {
         Route::middleware('role:admin')->prefix('admin')->group(function () {
             Route::get('cooperatives', [AdminController::class, 'cooperatives']);
             Route::post('cooperatives/{cooperative}/approve', [AdminController::class, 'approve']);
+            Route::get('documents/{document}', [AdminController::class, 'document']);
+            Route::post('cooperatives/{cooperative}/reject', [AdminController::class, 'reject']);
             Route::get('users', [AdminController::class, 'users']);
             Route::get('stats', [AdminController::class, 'stats']);
             Route::post('users/{user}/suspend', [AdminController::class, 'suspend']);

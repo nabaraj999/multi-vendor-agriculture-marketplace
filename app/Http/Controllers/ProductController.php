@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /** Listing management for farmers and cooperative staff. */
@@ -14,7 +15,7 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        abort_if($user->role === 'cooperative' && ! $user->isApprovedStaff(), 403, 'Your cooperative is awaiting approval.');
+        abort_if($user->role === 'cooperative' && ! $user->isApprovedStaff(), 403, 'Your shop is awaiting approval.');
 
         return Product::with(['category:id,name', 'farmer:id,name,verified_at,suspended_at'])
             ->when($user->role === 'farmer', fn (Builder $q) => $q->where('farmer_id', $user->id))
@@ -32,7 +33,7 @@ class ProductController extends Controller
         if ($user->role === 'farmer') {
             $data['farmer_id'] = $user->id;
         } else {
-            abort_unless($user->isApprovedStaff(), 403, 'Your cooperative is awaiting approval.');
+            abort_unless($user->isApprovedStaff(), 403, 'Your shop is awaiting approval.');
             $data += $request->validate([
                 'farmer_id' => ['required', Rule::exists(User::class, 'id')
                     ->where('role', 'farmer')
@@ -41,13 +42,17 @@ class ProductController extends Controller
             ]);
         }
 
-        return response()->json(Product::create($data + ['listed_by_id' => $user->id]), 201);
+        $product = Product::create($data + ['listed_by_id' => $user->id]);
+        $this->savePhoto($request, $product);
+
+        return response()->json($product, 201);
     }
 
     public function update(Request $request, Product $product)
     {
         abort_unless($product->isManageableBy($request->user()), 403);
         $product->update($this->validated($request));
+        $this->savePhoto($request, $product);
 
         return $product;
     }
@@ -56,12 +61,30 @@ class ProductController extends Controller
     {
         abort_unless($product->isManageableBy($request->user()), 403);
         $product->delete();
+        if ($product->image_path) {
+            Storage::disk('public')->delete($product->image_path);
+        }
 
         return response()->noContent();
     }
 
+    private function savePhoto(Request $request, Product $product): void
+    {
+        if (! $request->hasFile('image')) {
+            return;
+        }
+
+        $old = $product->image_path;
+        $product->forceFill(['image_path' => $request->file('image')->store('products', 'public')])->save();
+        if ($old) {
+            Storage::disk('public')->delete($old);
+        }
+    }
+
     private function validated(Request $request): array
     {
+        $request->validate(['image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']]);
+
         return $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:120'],

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your basket — Krishi Bazaar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="wrap">
+      <span>Free delivery in the valley on orders above Rs. 1,500</span>
+      <span><a href="#">Track an order</a> · <a href="#">Help</a></span>
+    </div>
+  </div>
+  <div class="header-row wrap">
+    <a href="index.html" class="logo">Krishi<em>Bazaar</em></a>
+    <form class="search-form" role="search" action="shop.html">
+      <input type="search" name="q" placeholder="Search for tomatoes, rice, seeds…" aria-label="Search products">
+      <button type="submit" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <nav class="header-actions" aria-label="Account">
+      <a href="profile.html"><span class="label-text">My account</span></a>
+      <a href="cart.html" class="cart-link" aria-label="Cart, 3 items">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="17" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count">3</span>
+      </a>
+    </nav>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="category-nav" aria-label="Open category menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="category-nav" id="category-nav" aria-label="Product categories">
+    <a href="shop.html">All produce</a>
+    <a href="shop.html#vegetables">Vegetables</a>
+    <a href="shop.html#fruits">Fruits</a>
+    <a href="shop.html#grains">Grains &amp; pulses</a>
+    <a href="shop.html#dairy">Dairy &amp; eggs</a>
+    <a href="shop.html#handicrafts">Handicrafts</a>
+    <a href="shop.html#tools">Tools &amp; supplies</a>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="breadcrumb wrap"><a href="index.html">Home</a><span>/</span>Your basket</p>
+  <div class="wrap" style="padding-top:.6rem;"><h1 style="font-size:1.6rem;">Your basket</h1></div>
+
+  <div class="cart-layout">
+    <div>
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cart-product">
+                <div class="cart-thumb p-1"></div>
+                <div>
+                  <p class="cart-product-name">Vine tomatoes, 1 kg</p>
+                  <p class="cart-product-vendor">Sunkoshi Vegetable Cooperative</p>
+                </div>
+              </div>
+            </td>
+            <td>Rs. 55</td>
+            <td>
+              <div class="qty-box">
+                <button type="button" aria-label="Decrease quantity">−</button>
+                <input type="number" value="2" aria-label="Quantity">
+                <button type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </td>
+            <td class="cart-row-price">Rs. 110</td>
+            <td><button class="cart-remove">Remove</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cart-product">
+                <div class="cart-thumb p-2"></div>
+                <div>
+                  <p class="cart-product-name">Fresh cow milk, 1 litre</p>
+                  <p class="cart-product-vendor">Himal Dairy Collective</p>
+                </div>
+              </div>
+            </td>
+            <td>Rs. 90</td>
+            <td>
+              <div class="qty-box">
+                <button type="button" aria-label="Decrease quantity">−</button>
+                <input type="number" value="3" aria-label="Quantity">
+                <button type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </td>
+            <td class="cart-row-price">Rs. 270</td>
+            <td><button class="cart-remove">Remove</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cart-product">
+                <div class="cart-thumb p-3"></div>
+                <div>
+                  <p class="cart-product-name">Jasmine rice, 5 kg</p>
+                  <p class="cart-product-vendor">Terai Grain Growers</p>
+                </div>
+              </div>
+            </td>
+            <td>Rs. 750</td>
+            <td>
+              <div class="qty-box">
+                <button type="button" aria-label="Decrease quantity">−</button>
+                <input type="number" value="1" aria-label="Quantity">
+                <button type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </td>
+            <td class="cart-row-price">Rs. 750</td>
+            <td><button class="cart-remove">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <a href="shop.html" class="btn btn-outline">← Keep browsing</a>
+        <div class="field" style="max-width:320px;width:100%;">
+          <label for="order-note">Note for the delivery rider (optional)</label>
+          <textarea id="order-note" placeholder="e.g. leave with the security guard if nobody's home"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <aside class="order-summary">
+      <h3>Order summary</h3>
+      <div class="summary-line"><span>Subtotal (6 items)</span><span>Rs. 1,130</span></div>
+      <div class="summary-line"><span>Delivery</span><span>Rs. 60</span></div>
+      <div class="summary-line"><span>Platform fee (5%)</span><span>Rs. 57</span></div>
+      <div class="promo-row">
+        <input type="text" placeholder="Promo code">
+        <button class="btn btn-outline btn-small">Apply</button>
+      </div>
+      <div class="summary-line total"><span>Total</span><span>Rs. 1,247</span></div>
+      <a href="checkout.html" class="btn btn-solid btn-block" style="margin-top:1rem;">Proceed to checkout</a>
+      <p style="font-size:.78rem;color:var(--ink-faint);margin:.9rem 0 0;">Spend Rs. 370 more for free delivery.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Krishi<em>Bazaar</em></a>
+      <p>Run out of a collection centre in Dolalghat, grown into a valley-wide market day.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <a href="shop.html#vegetables">Vegetables</a>
+      <a href="shop.html#fruits">Fruits</a>
+      <a href="shop.html#grains">Grains &amp; pulses</a>
+      <a href="shop.html#dairy">Dairy &amp; eggs</a>
+      <a href="shop.html#handicrafts">Handicrafts</a>
+    </div>
+    <div class="footer-col">
+      <h3>Sell with us</h3>
+      <a href="#">Register a cooperative</a>
+      <a href="#">How fees work</a>
+      <a href="#">Become a delivery rider</a>
+    </div>
+    <div class="footer-col">
+      <h3>Your account</h3>
+      <a href="profile.html">Orders</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2027 Krishi Bazaar, Dolalghat.</p>
+    <p>Prices shown in Nepali rupees.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Cooperative;
+use App\Models\CooperativeDocument;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
@@ -38,18 +40,20 @@ class AdminController extends Controller
             ]),
             'new_this_month' => $joined->get($thisMonth->format('Y-m'))?->countBy('role') ?? (object) [],
             'cooperative_summary' => Cooperative::withCount(['members as farmers_count' => fn (Builder $query) => $query->where('role', 'farmer')])
-                ->orderByRaw('approved_at is not null')->orderBy('name')->limit(5)->get()
+                ->orderByRaw('approved_at is not null or rejected_at is not null')->orderBy('name')->limit(5)->get()
                 ->map(fn (Cooperative $cooperative) => [
                     'id' => $cooperative->id,
                     'name' => $cooperative->name,
                     'district' => $cooperative->district,
                     'approved' => $cooperative->approved_at !== null,
+                    'rejected' => $cooperative->rejected_at !== null,
                     'farmers' => $cooperative->farmers_count,
                     'listings' => (int) ($perCooperative[$cooperative->id] ?? 0),
                 ]),
             'users' => User::selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role'),
-            'pending_cooperatives' => Cooperative::whereNull('approved_at')->count(),
+            'pending_cooperatives' => Cooperative::whereNull('approved_at')->whereNull('rejected_at')->count(),
             'cooperatives' => Cooperative::count(),
+            'approved_cooperatives' => Cooperative::whereNotNull('approved_at')->count(),
             'listings' => Product::available()->count(),
             'blocked_listings' => Product::whereNotNull('blocked_at')->count(),
         ];
@@ -57,12 +61,41 @@ class AdminController extends Controller
 
     public function cooperatives()
     {
-        return Cooperative::withCount('members')->orderByRaw('approved_at is not null')->orderBy('name')->get();
+        $repeated = CooperativeDocument::groupBy('hash')->havingRaw('count(distinct cooperative_id) > 1')->pluck('hash')->flip();
+
+        return Cooperative::withCount('members')
+            ->with(['documents', 'members' => fn ($query) => $query->where('role', 'cooperative')->select('id', 'cooperative_id', 'name', 'email')])
+            // Applications waiting for a decision come first.
+            ->orderByRaw('approved_at is not null or rejected_at is not null')->orderBy('name')->get()
+            ->each(fn (Cooperative $cooperative) => $cooperative->documents->each(
+                fn (CooperativeDocument $document) => $document->setAttribute('repeated', $repeated->has($document->hash))
+            ));
     }
 
-    public function approve(Cooperative $cooperative)
+    public function document(CooperativeDocument $document)
     {
-        $cooperative->update(['approved_at' => now()]);
+        return Storage::disk('local')->response($document->path, null, ['X-Content-Type-Options' => 'nosniff']);
+    }
+
+    public function approve(Request $request, Cooperative $cooperative)
+    {
+        $request->validate([
+            'checks' => ['required', 'array', 'size:'.count(Cooperative::CHECKS)],
+            'checks.*' => ['distinct', Rule::in(Cooperative::CHECKS)],
+        ], ['checks.*' => 'Confirm every check before approving.']);
+        $cooperative->update([
+            'approved_at' => now(), 'approved_by' => $request->user()->id,
+            'rejected_at' => null, 'rejection_reason' => null,
+        ]);
+
+        return $cooperative;
+    }
+
+    public function reject(Request $request, Cooperative $cooperative)
+    {
+        abort_if($cooperative->approved_at !== null, 422, 'This shop is already approved.');
+        $data = $request->validate(['reason' => ['required', 'string', 'max:300']]);
+        $cooperative->update(['rejected_at' => now(), 'rejection_reason' => $data['reason']]);
 
         return $cooperative;
     }
