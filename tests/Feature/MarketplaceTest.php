@@ -167,6 +167,58 @@ class MarketplaceTest extends TestCase
         $this->getJson("/api/cooperatives/{$pending->id}")->assertNotFound();
     }
 
+    public function test_shops_and_admin_can_post_vacancies(): void
+    {
+        $job = [
+            'type' => 'job', 'title' => 'Delivery person', 'description' => 'Ward 3.',
+            'deadline' => today()->addWeek()->toDateString(), 'contact_phone' => '9800000000',
+        ];
+        $staff = $this->user('cooperative', $this->cooperative());
+
+        $this->actingAs($this->user('buyer'))->postJson('/api/my-vacancies', $job)->assertForbidden();
+        $this->actingAs($this->user('cooperative', $this->cooperative('Pending', approved: false)))
+            ->postJson('/api/my-vacancies', $job)->assertForbidden();
+        $this->actingAs($staff)->postJson('/api/my-vacancies', ['deadline' => today()->subDay()->toDateString()] + $job)
+            ->assertJsonValidationErrors('deadline');
+        $id = $this->postJson('/api/my-vacancies', $job)->assertCreated()->json('id');
+
+        $other = $this->user('cooperative', $this->cooperative('Other'));
+        $this->actingAs($other)->deleteJson("/api/my-vacancies/{$id}")->assertForbidden();
+
+        $this->actingAs($this->user('admin'))->postJson('/api/my-vacancies', ['type' => 'training'] + $job)
+            ->assertCreated()->assertJsonPath('cooperative_id', null);
+        $this->getJson('/api/vacancies')->assertJsonCount(2, 'data');
+        $this->getJson('/api/vacancies?type=job')->assertJsonCount(1, 'data');
+
+        // Closed vacancies leave the website by themselves.
+        $this->travel(8)->days();
+        $this->getJson('/api/vacancies')->assertJsonCount(0, 'data');
+        $this->deleteJson("/api/my-vacancies/{$id}")->assertNoContent();
+    }
+
+    public function test_staff_records_stay_with_their_employer(): void
+    {
+        $member = ['name' => 'Hari', 'position' => 'delivery', 'phone' => '9800000000', 'address' => 'Godawari', 'is_active' => true];
+        $shop = $this->user('cooperative', $this->cooperative());
+        $other = $this->user('cooperative', $this->cooperative('Other'));
+        $admin = $this->user('admin');
+
+        $this->actingAs($this->user('buyer'))->getJson('/api/staff')->assertForbidden();
+        $this->actingAs($shop)->postJson('/api/staff', ['phone' => '123', 'position' => 'king'] + $member)
+            ->assertJsonValidationErrors(['phone', 'position']);
+        $id = $this->postJson('/api/staff', $member)->assertCreated()->json('id');
+
+        foreach ([$other, $admin] as $stranger) {
+            $this->actingAs($stranger)->getJson('/api/staff')->assertJsonCount(0);
+            $this->putJson("/api/staff/{$id}", $member)->assertNotFound();
+            $this->deleteJson("/api/staff/{$id}")->assertNotFound();
+        }
+
+        $this->postJson('/api/staff', $member)->assertCreated()->assertJsonPath('cooperative_id', null);
+        $this->actingAs($shop)->putJson("/api/staff/{$id}", ['is_active' => false] + $member)->assertOk()->assertJsonPath('is_active', false);
+        $this->getJson('/api/staff')->assertJsonCount(1);
+    }
+
     public function test_farmer_listing_is_public_only_after_verification(): void
     {
         $coop = $this->cooperative();

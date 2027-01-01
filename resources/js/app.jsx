@@ -15,6 +15,9 @@ import Cart from './store/Cart';
 import Checkout from './store/Checkout';
 import Account from './store/Account';
 import Orders from './pages/Orders';
+import Staff from './pages/Staff';
+import ManageVacancies from './pages/ManageVacancies';
+import Vacancies from './store/Vacancies';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -29,7 +32,7 @@ const Admin = lazy(() => import('./pages/Admin'));
 function Shell({ children }) {
     const { user } = useAuth();
     const { pathname } = useLocation();
-    const isStore = !user || user.role === 'buyer' || /^\/($|shop|product|cart|checkout|how-it-works|join|login|register)/.test(pathname);
+    const isStore = !user || user.role === 'buyer' || /^\/($|shop|product|cart|checkout|how-it-works|vacancies|join|login|register)/.test(pathname);
     if (!isStore) return <AppLayout>{children}</AppLayout>;
     // The sign-in and application forms have no page padding of their own.
     const form = /^\/(join|login|register)/.test(pathname);
@@ -66,6 +69,9 @@ function App() {
                         <Route path="/shops" element={<Shops />} />
                         <Route path="/shops/:id" element={<ShopPage />} />
                         <Route path="/how-it-works" element={<HowItWorks />} />
+                        <Route path="/vacancies" element={<Vacancies />} />
+                        <Route path="/staff" element={<Only roles={['cooperative']}><Staff /></Only>} />
+                        <Route path="/manage-vacancies" element={<Only roles={['cooperative']}><ManageVacancies /></Only>} />
                         <Route path="/product/:id" element={<ProductPage />} />
                         <Route path="/cart" element={<Cart />} />
                         <Route path="/checkout" element={<Checkout />} />

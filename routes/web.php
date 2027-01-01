@@ -7,6 +7,8 @@ use App\Http\Controllers\FarmerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StaffController;
+use App\Http\Controllers\VacancyController;
 use App\Http\Middleware\RejectSuspended;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('api')->group(function () {
     Route::get('me', [AuthController::class, 'me']);
     Route::get('categories', [CatalogController::class, 'categories']);
+    Route::get('vacancies', [VacancyController::class, 'index']);
     Route::get('cooperatives', [CatalogController::class, 'cooperatives']);
     Route::get('cooperatives/{id}', [CatalogController::class, 'cooperative'])->whereNumber('id');
     Route::get('products', [CatalogController::class, 'products']);
@@ -38,6 +41,17 @@ Route::prefix('api')->group(function () {
             Route::apiResource('my-products', ProductController::class)
                 ->except('show')
                 ->parameters(['my-products' => 'product']);
+        });
+
+        Route::middleware('role:cooperative,admin')->group(function () {
+            Route::get('staff', [StaffController::class, 'index']);
+            Route::post('staff', [StaffController::class, 'store']);
+            Route::put('staff/{id}', [StaffController::class, 'update'])->whereNumber('id');
+            Route::delete('staff/{id}', [StaffController::class, 'destroy'])->whereNumber('id');
+            Route::get('my-vacancies', [VacancyController::class, 'mine']);
+            Route::post('my-vacancies', [VacancyController::class, 'store']);
+            Route::put('my-vacancies/{vacancy}', [VacancyController::class, 'update']);
+            Route::delete('my-vacancies/{vacancy}', [VacancyController::class, 'destroy']);
         });
 
         Route::middleware('role:cooperative')->group(function () {

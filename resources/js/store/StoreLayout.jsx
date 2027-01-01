@@ -56,7 +56,7 @@ export default function StoreLayout({ children }) {
                     </button>
                 </div>
                 <nav className={`category-nav wrap ${open ? 'open' : ''}`} id="category-nav" aria-label="Product categories">
-                    {[['/', 'Home'], ['/shop', 'All produce'], ['/shops', 'Shops'], ['/how-it-works', 'How it works']].map(([to, label]) => {
+                    {[['/', 'Home'], ['/shop', 'All produce'], ['/shops', 'Shops'], ['/vacancies', 'Vacancies'], ['/how-it-works', 'How it works']].map(([to, label]) => {
                         const on = to === '/shop' ? active === '' : to === '/shops' ? pathname.startsWith('/shops') : pathname === to;
                         return <Link key={to} to={to} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}>{label}</Link>;
                     })}
@@ -83,6 +83,7 @@ export default function StoreLayout({ children }) {
                         <h3>Sell with us</h3>
                         <Link to="/shops">All shops</Link>
                         <Link to="/how-it-works">How it works</Link>
+                        <Link to="/vacancies">Vacancies</Link>
                         <Link to="/join">Register your shop</Link>
                         <Link to="/login">Shop log in</Link>
                     </div>

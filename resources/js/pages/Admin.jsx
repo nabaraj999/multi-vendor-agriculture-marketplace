@@ -8,6 +8,8 @@ import { api } from '../api';
 import { ErrorText, Field, NativeSelect, useFetch } from '../ui';
 import { ConfirmDialog, DataTable, Empty, FormDialog, Initials, PageHeader, Pager, Panel, State, Status, count, number, useAction } from '../shared';
 import Overview from './AdminOverview';
+import ManageVacancies from './ManageVacancies';
+import Staff from './Staff';
 import LocationMap from '../components/LocationMap';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -20,6 +22,8 @@ export default function Admin() {
                 <Route path="users" element={<UsersPage />} />
                 <Route path="categories" element={<Categories />} />
                 <Route path="listings" element={<AdminListings />} />
+                <Route path="vacancies" element={<ManageVacancies />} />
+                <Route path="staff" element={<Staff />} />
             </Routes>
         </div>
     );

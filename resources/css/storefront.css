@@ -367,6 +367,7 @@ table{border-collapse:collapse;width:100%;}
 .product-section h2,.page h2{font-size:clamp(1.3rem,2vw,1.7rem);}
 .page h1,.shop-head h1{font-size:clamp(1.6rem,2.6vw,2.2rem);}
 .category-tiles{margin-top:1rem;}
+.vacancy-meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.88rem;}
 .nav-divider{border-left:1px solid var(--line);flex-shrink:0;}
 .category-nav a{white-space:nowrap;}
 .page-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem;}

@@ -3,6 +3,7 @@ import { LocateFixed } from 'lucide-react';
 import { useFetch } from '../ui';
 import ProductCard from '../store/ProductCard';
 import ShopCard from '../store/ShopCard';
+import VacancyCard from '../store/VacancyCard';
 import { useNearest } from '../store/near';
 
 const art = { Vegetables: 'greens', Fruits: 'orange', Grains: 'grain' };
@@ -11,6 +12,7 @@ export default function Home() {
     const categories = useFetch('/categories');
     const shops = useFetch('/cooperatives');
     const products = useFetch('/products');
+    const vacancies = useFetch('/vacancies');
     const { sorted, message, find } = useNearest(shops.data);
     const newest = products.data?.data.slice(0, 4);
 
@@ -68,6 +70,16 @@ export default function Home() {
                 {newest?.length === 0 && <p className="empty">No produce is listed yet. Please check again soon.</p>}
                 <div className="product-grid">{newest?.map((p) => <ProductCard key={p.id} p={p} />)}</div>
             </section>
+
+            {vacancies.data?.data.length > 0 && (
+                <section className="product-section">
+                    <div className="page-head">
+                        <h2>Open vacancies</h2>
+                        <Link to="/vacancies" className="btn-link">See all</Link>
+                    </div>
+                    {vacancies.data.data.slice(0, 3).map((v) => <VacancyCard key={v.id} v={v} />)}
+                </section>
+            )}
 
             <section className="newsletter">
                 <div className="newsletter-box">

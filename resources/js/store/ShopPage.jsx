@@ -5,6 +5,7 @@ import { useFetch } from '../ui';
 import { count } from '../shared';
 import ProductCard from './ProductCard';
 import { shopAddress } from './ShopCard';
+import VacancyCard from './VacancyCard';
 
 const LocationMap = lazy(() => import('../components/LocationMap'));
 
@@ -19,6 +20,7 @@ function Shop({ id }) {
     const [category, setCategory] = useState('');
     const [page, setPage] = useState(1);
     const products = useFetch('/products', { cooperative_id: id, category_id: category || undefined, page });
+    const vacancies = useFetch('/vacancies', { cooperative_id: id });
     const s = shop.data;
     const list = products.data;
 
@@ -40,6 +42,13 @@ function Shop({ id }) {
                     </div>
                     {s.latitude !== null && <Suspense fallback={<p role="status">Loading map…</p>}><LocationMap value={[s.latitude, s.longitude]} className="h-64" /></Suspense>}
                 </div>
+
+                {vacancies.data?.data.length > 0 && (
+                    <section className="mb-6">
+                        <h2>Vacancies at this shop</h2>
+                        {vacancies.data.data.map((v) => <VacancyCard key={v.id} v={v} />)}
+                    </section>
+                )}
 
                 <div className="chips" role="group" aria-label="Category">
                     {[{ id: '', name: 'All' }, ...(categories.data ?? [])].map((c) => (

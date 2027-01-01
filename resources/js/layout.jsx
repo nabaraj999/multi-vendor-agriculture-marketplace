@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Building2, ChevronsUpDown, LayoutDashboard, ListChecks, ClipboardList, LogOut, PanelLeft, Sprout, Store, Tags, UserRound, Users, X } from 'lucide-react';
+import { Building2, ChevronsUpDown, LayoutDashboard, ListChecks, ClipboardList, IdCard, LogOut, Megaphone, PanelLeft, Sprout, Store, Tags, UserRound, Users, X } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -20,12 +20,16 @@ const menus = {
         { to: '/admin/users', label: 'Users', icon: Users },
         { to: '/admin/categories', label: 'Categories', icon: Tags },
         { to: '/admin/listings', label: 'Listings', icon: ListChecks },
+        { to: '/admin/vacancies', label: 'Vacancies', icon: Megaphone },
+        { to: '/admin/staff', label: 'Staff', icon: IdCard },
     ],
     cooperative: [
         { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
         { to: '/orders', label: 'Orders', icon: ClipboardList },
         { to: '/listings', label: 'Listings', icon: ListChecks },
         { to: '/farmers', label: 'Farmers', icon: UserRound },
+        { to: '/manage-vacancies', label: 'Vacancies', icon: Megaphone },
+        { to: '/staff', label: 'Staff', icon: IdCard },
     ],
     farmer: [
         { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
