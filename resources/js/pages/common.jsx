@@ -1,15 +1,32 @@
-import { Clock } from 'lucide-react';
+import { Clock, CircleX } from 'lucide-react';
 import { Empty, Panel } from '../shared';
+import { useAuth } from '../ui';
 
 export function NotApproved() {
+    const { user } = useAuth();
+    const coop = user.cooperative;
+
     return (
         <Panel>
-            <Empty icon={Clock} title="Your cooperative is waiting for administrator approval">
-                You can add farmers and list produce once it is approved.
-            </Empty>
+            {coop?.rejected_at ? (
+                <Empty icon={CircleX} title="Your application was not approved">
+                    Reason: {coop.rejection_reason}. Contact the administrator to have it reviewed again.
+                </Empty>
+            ) : (
+                <Empty icon={Clock} title="Your shop is waiting for administrator approval">
+                    You can add farmers and list produce once it is approved.
+                </Empty>
+            )}
         </Panel>
     );
 }
+
+export const orderStatus = {
+    pending: 'Waiting for the shop', accepted: 'Accepted', out_for_delivery: 'Out for delivery',
+    delivered: 'Delivered', rejected: 'Rejected', cancelled: 'Cancelled',
+};
+
+export const when = (date) => new Date(date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
 /** [tone, label] for a listing on the farmer and cooperative pages. */
 export function listingStatus(p) {

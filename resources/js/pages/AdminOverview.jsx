@@ -12,7 +12,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useFetch } from '../ui';
 import { DataTable, Empty, Initials, State, count, number } from '../shared';
 
-const roleNames = { admin: 'Administrator', cooperative: 'Cooperative staff', farmer: 'Farmer', buyer: 'Buyer' };
+const roleNames = { admin: 'Administrator', cooperative: 'Shop staff', farmer: 'Farmer', buyer: 'Buyer' };
 const day = (value) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const month = (key, style = 'short') => new Date(`${key}-01T00:00:00`).toLocaleDateString('en-GB', { month: style });
 
@@ -65,11 +65,11 @@ function Pending({ count: pending }) {
                 <Clock size={20} aria-hidden="true" />
             </span>
             <div className="mr-auto min-w-0 flex-1">
-                <h2 className="font-bold">{count(pending, 'cooperative')} waiting for approval</h2>
+                <h2 className="font-bold">{count(pending, 'shop')} waiting for approval</h2>
                 <p className="text-sm">Their staff cannot list produce until you approve them.</p>
             </div>
             <Button asChild className="w-full sm:w-auto">
-                <Link to="/admin/cooperatives">Review {pending === 1 ? 'cooperative' : 'cooperatives'} <ArrowRight aria-hidden="true" /></Link>
+                <Link to="/admin/cooperatives">Review {pending === 1 ? 'shop' : 'shops'} <ArrowRight aria-hidden="true" /></Link>
             </Button>
         </section>
     );
@@ -77,7 +77,7 @@ function Pending({ count: pending }) {
 
 function Stats({ data }) {
     const [previous, current] = data.signups.slice(-2);
-    const approved = data.cooperatives - data.pending_cooperatives;
+    const approved = data.approved_cooperatives;
     const allListings = data.listings + data.blocked_listings;
 
     const growth = (role) => {
@@ -96,7 +96,7 @@ function Stats({ data }) {
                 badge={`+${number.format(current.buyer)} this month`} trend={growth('buyer')}>
                 <Spark rows={data.signups} series="buyer" />
             </Stat>
-            <Stat label="Cooperatives" value={data.cooperatives} to="/admin/cooperatives" icon={Building2} tone="bg-marigold/25 text-ink"
+            <Stat label="Shops" value={data.cooperatives} to="/admin/cooperatives" icon={Building2} tone="bg-marigold/25 text-ink"
                 badge={`${number.format(data.pending_cooperatives)} pending`}
                 trend={{ text: `${number.format(approved)} approved, ${count(data.users.cooperative ?? 0, 'staff account')}` }}>
                 <Meter value={approved} total={data.cooperatives} />
@@ -238,7 +238,7 @@ function CategoryChart({ rows }) {
 
 const tabs = [
     ['listings', 'Listings', '/admin/listings'],
-    ['cooperatives', 'Cooperatives', '/admin/cooperatives'],
+    ['cooperatives', 'Shops', '/admin/cooperatives'],
     ['accounts', 'Accounts', '/admin/users'],
 ];
 
@@ -263,13 +263,13 @@ function Records({ cooperatives }) {
                 <TabsContent value="listings">
                     <State request={listings} label="listings">
                         {({ data }) => data.length === 0
-                            ? <Empty title="No listings yet">They appear here when a farmer or cooperative adds produce.</Empty>
+                            ? <Empty title="No listings yet">They appear here when a farmer or shop adds produce.</Empty>
                             : <ListingTable rows={data.slice(0, 8)} />}
                     </State>
                 </TabsContent>
                 <TabsContent value="cooperatives">
                     {cooperatives.length === 0
-                        ? <Empty title="No cooperatives yet">They appear here after staff register.</Empty>
+                        ? <Empty title="No shops yet">They appear here after staff register.</Empty>
                         : <CooperativeTable rows={cooperatives} />}
                 </TabsContent>
                 <TabsContent value="accounts">
@@ -310,7 +310,7 @@ function CooperativeTable({ rows }) {
                     <TableCell className="text-right tabular-nums">{number.format(c.farmers)}</TableCell>
                     <TableCell className="text-right tabular-nums">{number.format(c.listings)}</TableCell>
                     <TableCell>
-                        <Badge className={c.approved ? 'bg-leaf/10 text-leaf-dark' : 'bg-warning-bg text-warning'}>{c.approved ? 'Approved' : 'Pending'}</Badge>
+                        <Badge className={c.approved ? 'bg-leaf/10 text-leaf-dark' : c.rejected ? 'bg-danger/10 text-danger' : 'bg-warning-bg text-warning'}>{c.approved ? 'Approved' : c.rejected ? 'Rejected' : 'Pending'}</Badge>
                     </TableCell>
                 </TableRow>
             ))}

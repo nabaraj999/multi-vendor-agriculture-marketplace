@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Krishi Bazaar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-row wrap">
+    <a href="index.html" class="logo">Krishi<em>Bazaar</em></a>
+    <nav class="header-actions" aria-label="Account" style="margin-left:auto;">
+      <a href="cart.html">← Back to basket</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="checkout-steps wrap" aria-label="Checkout steps">
+    <span class="on">1. Delivery details</span>
+    <span>2. Payment</span>
+    <span>3. Confirmation</span>
+  </nav>
+
+  <div class="checkout-layout">
+    <form>
+      <div class="form-section">
+        <h3>Delivery address</h3>
+        <div class="form-grid">
+          <div class="field"><label for="fname">Full name</label><input id="fname" type="text" value="Anita Shrestha"></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" value="98XX-XXXXXX"></div>
+          <div class="field full"><label for="addr1">Street address</label><input id="addr1" type="text" value="Jhamsikhel Road, House 14"></div>
+          <div class="field"><label for="city">City</label>
+            <select id="city"><option>Lalitpur</option><option>Kathmandu</option><option>Bhaktapur</option><option>Pokhara</option></select>
+          </div>
+          <div class="field"><label for="landmark">Landmark (optional)</label><input id="landmark" type="text" placeholder="e.g. opposite Himalayan Java"></div>
+          <div class="field full"><label for="notes">Delivery notes</label><textarea id="notes" placeholder="Gate code, preferred time, anything the rider should know"></textarea></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Delivery slot</h3>
+        <div class="pay-options">
+          <label class="pay-option">
+            <input type="radio" name="slot" checked>
+            <span><strong>Tomorrow, 7–9am</strong><span class="desc">Usual slot for your area</span></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="slot">
+            <span><strong>Tomorrow, 9–11am</strong><span class="desc">No extra charge</span></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="slot">
+            <span><strong>Same day, by 6pm</strong><span class="desc">+Rs. 40, subject to rider availability</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Payment method</h3>
+        <div class="pay-options">
+          <label class="pay-option">
+            <input type="radio" name="pay" checked>
+            <span><strong>Cash on delivery</strong><span class="desc">Pay the rider when your order arrives</span></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay">
+            <span><strong>eSewa</strong><span class="desc">Pay now from your eSewa wallet</span></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay">
+            <span><strong>Khalti</strong><span class="desc">Pay now from your Khalti wallet</span></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay">
+            <span><strong>Debit or credit card</strong><span class="desc">Visa, Mastercard, or UnionPay</span></span>
+          </label>
+        </div>
+      </div>
+    </form>
+
+    <aside class="checkout-summary">
+      <h3>Order summary</h3>
+      <div class="mini-item"><span>Vine tomatoes × 2</span><strong>Rs. 110</strong></div>
+      <div class="mini-item"><span>Fresh cow milk × 3</span><strong>Rs. 270</strong></div>
+      <div class="mini-item"><span>Jasmine rice × 1</span><strong>Rs. 750</strong></div>
+      <div class="summary-line"><span>Delivery</span><span>Rs. 60</span></div>
+      <div class="summary-line"><span>Platform fee (5%)</span><span>Rs. 57</span></div>
+      <div class="summary-line total"><span>Total</span><span>Rs. 1,247</span></div>
+      <a href="profile.html" class="btn btn-solid btn-block" style="margin-top:1rem;">Place order</a>
+      <p style="font-size:.78rem;color:var(--ink-faint);margin:.9rem 0 0;">By placing this order you agree to our <a href="#" style="text-decoration:underline;">return policy</a>.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bottom wrap" style="border-top:none;padding-top:0;">
+    <p>© 2027 Krishi Bazaar, Dolalghat.</p>
+    <p>Prices shown in Nepali rupees.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

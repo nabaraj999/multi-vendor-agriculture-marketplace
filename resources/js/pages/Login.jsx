@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { api, errorMessage } from '../api';
-import { ErrorText, Field, useAuth } from '../ui';
+import { EmailInput, ErrorText, Field, PasswordInput, useAuth } from '../ui';
 import AuthCard from './AuthCard';
 
 export default function Login() {
     const { setUser } = useAuth();
     const navigate = useNavigate();
+    const { state } = useLocation();
     const [error, setError] = useState('');
 
     async function submit(e) {
@@ -16,7 +16,7 @@ export default function Login() {
         try {
             const { data } = await api.post('/login', Object.fromEntries(new FormData(e.target)));
             setUser(data.user);
-            navigate('/');
+            navigate(state?.from ?? '/');
         } catch (err) {
             setError(errorMessage(err));
         }
@@ -25,8 +25,8 @@ export default function Login() {
     return (
         <AuthCard title="Log in" description="Use your email and password." footer={{ text: 'New here?', to: '/register', action: 'Create an account' }}>
             <form onSubmit={submit} className="space-y-3">
-                <Field label="Email"><Input type="email" name="email" autoComplete="email" required /></Field>
-                <Field label="Password"><Input type="password" name="password" autoComplete="current-password" required /></Field>
+                <Field label="Email"><EmailInput required pattern={undefined} /></Field>
+                <Field label="Password"><PasswordInput name="password" autoComplete="current-password" required /></Field>
                 <ErrorText>{error}</ErrorText>
                 <Button className="w-full">Log in</Button>
             </form>

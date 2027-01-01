@@ -13,6 +13,14 @@ class Product extends Model
         'unit', 'quantity', 'price', 'harvest_date', 'is_active',
     ];
 
+    protected $appends = ['image_url'];
+
+    /** Relative, so it works on whatever host and port serves the site. */
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image_path ? '/storage/'.$this->image_path : null;
+    }
+
     protected function casts(): array
     {
         return [

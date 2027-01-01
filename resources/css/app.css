@@ -3,6 +3,10 @@
 @import '@fontsource/mukta/700.css';
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './storefront.css';
+
+/* The app has one light theme: components' dark: styles must not follow the system setting. */
+@custom-variant dark (&:is(.dark *));
 
 @source '../views';
 @source '../js';

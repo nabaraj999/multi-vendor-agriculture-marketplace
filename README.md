@@ -11,6 +11,7 @@ Requires PHP 8.2+, Composer, Node 20+ and MySQL (XAMPP works).
 2. `composer install` and `npm install`
 3. Copy `.env.example` to `.env`, then `php artisan key:generate`
 4. `php artisan migrate --seed`
+5. `php artisan storage:link` (so uploaded product photos show)
 
 ## Run
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { Building2, Check, Eye, EyeOff, Pencil, Plus, Search, Tags, Trash2, UserCheck, UserX, Users as UsersIcon, ListChecks } from 'lucide-react';
+import { Building2, Check, ExternalLink, Eye, EyeOff, MapPin, Pencil, Plus, Search, Tags, Trash2, UserCheck, UserX, X, Users as UsersIcon, ListChecks } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TableCell, TableRow } from '@/components/ui/table';
@@ -8,6 +8,8 @@ import { api } from '../api';
 import { ErrorText, Field, NativeSelect, useFetch } from '../ui';
 import { ConfirmDialog, DataTable, Empty, FormDialog, Initials, PageHeader, Pager, Panel, State, Status, count, number, useAction } from '../shared';
 import Overview from './AdminOverview';
+import LocationMap from '../components/LocationMap';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 export default function Admin() {
     return (
@@ -25,31 +27,28 @@ export default function Admin() {
 
 function Cooperatives() {
     const list = useFetch('/admin/cooperatives');
-    const [error, run] = useAction(list.reload);
-    const pending = list.data?.filter((c) => !c.approved_at).length ?? 0;
+    const [reviewing, setReviewing] = useState(null);
+    const pending = list.data?.filter((c) => !c.approved_at && !c.rejected_at).length ?? 0;
 
     return (
         <>
-            <PageHeader title="Cooperatives" description={list.data && `${count(list.data.length, 'cooperative')}, ${number.format(pending)} waiting for approval`} />
-            <ErrorText>{error}</ErrorText>
+            <PageHeader title="Shops" description={list.data && `${count(list.data.length, 'shop')}, ${number.format(pending)} waiting for approval`} />
             <Panel>
                 <State request={list} label="cooperatives">
                     {(rows) => rows.length === 0
-                        ? <Empty icon={Building2} title="No cooperatives yet">They appear here after cooperative staff register.</Empty>
+                        ? <Empty icon={Building2} title="No shops yet">Applications from the website appear here.</Empty>
                         : (
-                            <DataTable head={[['Cooperative'], ['Phone'], ['Members', 'text-right'], ['Status'], ['Action', 'text-right']]}>
+                            <DataTable head={[['Shop'], ['Contact'], ['Members', 'text-right'], ['Status'], ['Action', 'text-right']]}>
                                 {rows.map((c) => (
                                     <TableRow key={c.id}>
-                                        <TableCell><span className="font-medium">{c.name}</span><span className="block text-muted">{c.district}</span></TableCell>
-                                        <TableCell>{c.phone}</TableCell>
+                                        <TableCell><span className="font-medium">{c.name}</span><span className="block text-muted">{c.ward ? `Ward ${c.ward}, ${c.address}` : c.district}</span></TableCell>
+                                        <TableCell>{c.members[0]?.name}<span className="block text-muted">{c.phone}</span></TableCell>
                                         <TableCell className="text-right tabular-nums">{number.format(c.members_count)}</TableCell>
-                                        <TableCell><Status tone={c.approved_at ? 'good' : 'warn'}>{c.approved_at ? 'Approved' : 'Pending'}</Status></TableCell>
+                                        <TableCell><Status tone={c.approved_at ? 'good' : c.rejected_at ? 'bad' : 'warn'}>{c.approved_at ? 'Approved' : c.rejected_at ? 'Rejected' : 'Pending'}</Status></TableCell>
                                         <TableCell className="text-right">
-                                            {!c.approved_at && (
-                                                <Button onClick={() => run(() => api.post(`/admin/cooperatives/${c.id}/approve`))}>
-                                                    <Check aria-hidden="true" /> Approve
-                                                </Button>
-                                            )}
+                                            <Button variant={c.approved_at || c.rejected_at ? 'outline' : 'default'} onClick={() => setReviewing(c)} aria-label={`Review ${c.name}`}>
+                                                <Search aria-hidden="true" /> Review
+                                            </Button>
                                         </TableCell>
                                     </TableRow>
                                 ))}
@@ -57,11 +56,104 @@ function Cooperatives() {
                         )}
                 </State>
             </Panel>
+            <Dialog open={reviewing !== null} onOpenChange={(open) => !open && setReviewing(null)}>
+                <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+                    {reviewing && <Review c={reviewing} onDone={() => { setReviewing(null); list.reload(); }} />}
+                </DialogContent>
+            </Dialog>
         </>
     );
 }
 
-const roles = { farmer: 'Farmer', cooperative: 'Cooperative staff', buyer: 'Buyer', admin: 'Admin' };
+const documentNames = {
+    registration_certificate: 'Registration certificate', pan_certificate: 'PAN certificate',
+    contact_citizenship: 'Contact person citizenship', office_photo: 'Office photo',
+};
+
+const checks = [
+    ['registration', 'I confirmed the registration number with the municipality.'],
+    ['pan', 'I searched the PAN on the Inland Revenue Department website and the name matches.'],
+    ['documents', 'The names and numbers on the documents match this form.'],
+    ['phone', 'I called the phone number and spoke with the contact person.'],
+    ['location', 'The office photo and map location show a real shop.'],
+];
+
+/** Everything the administrator needs to accept or refuse one application. */
+function Review({ c, onDone }) {
+    const [ticked, setTicked] = useState([]);
+    const [reason, setReason] = useState('');
+    const [error, run] = useAction(onDone);
+    const facts = [
+        ['Registration number', c.registration_number], ['Applied on', new Date(c.created_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })], ['PAN', c.pan_number],
+        ['Address', c.ward && `Ward ${c.ward}, ${c.address}`],
+        ['Contact person', c.members[0] && `${c.members[0].name}, ${c.members[0].email}`], ['Phone', c.phone],
+    ];
+
+    return (
+        <>
+            <DialogHeader>
+                <DialogTitle className="pr-10">{c.name}</DialogTitle>
+                <DialogDescription>{c.rejection_reason ? `Rejected: ${c.rejection_reason}` : c.approved_at ? 'Approved.' : 'Waiting for your decision.'}</DialogDescription>
+            </DialogHeader>
+            <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
+                {facts.map(([label, value]) => <div key={label}><dt className="text-muted">{label}</dt><dd className="font-medium break-words">{value || 'Not given'}</dd></div>)}
+            </dl>
+
+            <h3 className="font-bold">Documents</h3>
+            {c.documents.length === 0 && <p className="text-sm text-muted">None were sent with this application.</p>}
+            <ul className="space-y-2">
+                {c.documents.map((d) => (
+                    <li key={d.id} className="flex flex-wrap items-center gap-2">
+                        <Button asChild variant="outline">
+                            <a href={`/api/admin/documents/${d.id}`} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> {documentNames[d.type]}</a>
+                        </Button>
+                        {d.repeated && <Status tone="bad">Same file sent by another shop</Status>}
+                    </li>
+                ))}
+            </ul>
+
+            {c.latitude !== null && (
+                <>
+                    <h3 className="font-bold">Location</h3>
+                    <LocationMap value={[c.latitude, c.longitude]} className="h-64" />
+                    <div className="flex flex-wrap gap-2">
+                        <Button asChild variant="outline">
+                            <a href={`https://www.google.com/maps/search/?api=1&query=${c.latitude},${c.longitude}`} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> Open pin in Google Maps</a>
+                        </Button>
+                        {c.map_url && <Button asChild variant="outline"><a href={c.map_url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> Their business listing</a></Button>}
+                    </div>
+                </>
+            )}
+
+            {!c.approved_at && (
+                <>
+                    <fieldset className="space-y-2 border-t pt-3">
+                        <legend className="font-bold">Before you approve</legend>
+                        {checks.map(([key, label]) => (
+                            <label key={key} className="flex min-h-11 items-center gap-3 text-sm">
+                                <input type="checkbox" className="size-5 shrink-0 accent-leaf" checked={ticked.includes(key)}
+                                    onChange={(e) => setTicked(e.target.checked ? [...ticked, key] : ticked.filter((k) => k !== key))} />
+                                {label}
+                            </label>
+                        ))}
+                    </fieldset>
+                    <Button disabled={ticked.length < checks.length} onClick={() => run(() => api.post(`/admin/cooperatives/${c.id}/approve`, { checks: ticked }))}>
+                        <Check aria-hidden="true" /> Approve
+                    </Button>
+                    {!c.rejected_at && (
+                        <form className="space-y-2 border-t pt-3" onSubmit={(e) => { e.preventDefault(); run(() => api.post(`/admin/cooperatives/${c.id}/reject`, { reason })); }}>
+                            <Field label="Or reject, with a reason the applicant will see"><Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} required /></Field>
+                            <Button variant="outline" className="text-danger hover:text-danger"><X aria-hidden="true" /> Reject application</Button>
+                        </form>
+                    )}
+                    <ErrorText>{error}</ErrorText>
+                </>
+            )}
+        </>
+    );
+}
+
+const roles = { farmer: 'Farmer', cooperative: 'Shop staff', buyer: 'Buyer', admin: 'Admin' };
 
 function UsersPage() {
     const [filters, setFilters] = useState({ q: '', role: '', page: 1 });
@@ -95,7 +187,7 @@ function UsersPage() {
                     {({ data }) => data.length === 0
                         ? <Empty icon={UsersIcon} title="No users match your search">Try a shorter name, or choose "All roles".</Empty>
                         : (
-                            <DataTable head={[['Name'], ['Contact'], ['Cooperative'], ['Status'], ['Action', 'text-right']]}>
+                            <DataTable head={[['Name'], ['Contact'], ['Shop'], ['Status'], ['Action', 'text-right']]}>
                                 {data.map((u) => (
                                     <TableRow key={u.id}>
                                         <TableCell>
@@ -193,7 +285,7 @@ function AdminListings() {
             <Panel>
                 <State request={list} label="listings">
                     {({ data }) => data.length === 0
-                        ? <Empty icon={ListChecks} title="No listings yet">They appear here when a farmer or cooperative adds produce.</Empty>
+                        ? <Empty icon={ListChecks} title="No listings yet">They appear here when a farmer or shop adds produce.</Empty>
                         : (
                             <DataTable head={[['Produce'], ['Farmer'], ['Price', 'text-right'], ['Quantity', 'text-right'], ['Status'], ['Action', 'text-right']]}>
                                 {data.map((p) => (

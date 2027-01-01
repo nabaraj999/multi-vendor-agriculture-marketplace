@@ -23,8 +23,11 @@ class DatabaseSeeder extends Seeder
             ->mapWithKeys(fn ($name) => [$name => Category::firstOrCreate(['name' => $name])->id]);
 
         $cooperative = Cooperative::firstOrCreate(
-            ['name' => 'Godawari Agriculture Cooperative'],
-            ['district' => 'Lalitpur', 'phone' => '9800000000', 'approved_at' => now()],
+            ['name' => 'Godawari Fresh Shop'],
+            [
+                'district' => 'Lalitpur', 'phone' => '9800000000', 'approved_at' => now(),
+                'registration_number' => 'DEMO-001', 'ward' => 3, 'address' => 'Godawari',
+            ],
         );
 
         $user = fn (string $role, string $name, ?int $cooperativeId = null) => User::firstOrCreate(

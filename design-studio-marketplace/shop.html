@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All produce — Krishi Bazaar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="wrap">
+      <span>Free delivery in the valley on orders above Rs. 1,500</span>
+      <span><a href="#">Track an order</a> · <a href="#">Help</a></span>
+    </div>
+  </div>
+  <div class="header-row wrap">
+    <a href="index.html" class="logo">Krishi<em>Bazaar</em></a>
+    <form class="search-form" role="search" action="shop.html">
+      <input type="search" name="q" placeholder="Search for tomatoes, rice, seeds…" aria-label="Search products">
+      <button type="submit" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <nav class="header-actions" aria-label="Account">
+      <a href="profile.html"><span class="label-text">My account</span></a>
+      <a href="cart.html" class="cart-link" aria-label="Cart, 3 items">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="17" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count">3</span>
+      </a>
+    </nav>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="category-nav" aria-label="Open category menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="category-nav" id="category-nav" aria-label="Product categories">
+    <a href="shop.html" class="active">All produce</a>
+    <a href="shop.html#vegetables">Vegetables</a>
+    <a href="shop.html#fruits">Fruits</a>
+    <a href="shop.html#grains">Grains &amp; pulses</a>
+    <a href="shop.html#dairy">Dairy &amp; eggs</a>
+    <a href="shop.html#handicrafts">Handicrafts</a>
+    <a href="shop.html#tools">Tools &amp; supplies</a>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="breadcrumb wrap"><a href="index.html">Home</a><span>/</span>All produce</p>
+
+  <div class="shop-layout">
+    <aside class="filter-panel" aria-label="Filter products">
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" checked> Vegetables</label>
+        <label><input type="checkbox"> Fruits</label>
+        <label><input type="checkbox"> Grains &amp; pulses</label>
+        <label><input type="checkbox"> Dairy &amp; eggs</label>
+        <label><input type="checkbox"> Handicrafts</label>
+        <label><input type="checkbox"> Tools &amp; supplies</label>
+      </div>
+      <div class="filter-group">
+        <h4>Price, per listing</h4>
+        <div class="price-inputs">
+          <input type="number" value="0" aria-label="Minimum price"> – <input type="number" value="1500" aria-label="Maximum price">
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Cooperative</h4>
+        <label><input type="radio" name="coop" checked> Any</label>
+        <label><input type="radio" name="coop"> Sunkoshi Vegetable Co-op</label>
+        <label><input type="radio" name="coop"> Himal Dairy Collective</label>
+        <label><input type="radio" name="coop"> Terai Grain Growers</label>
+      </div>
+      <div class="filter-group">
+        <h4>Delivery</h4>
+        <label><input type="checkbox"> Arrives tomorrow</label>
+        <label><input type="checkbox"> Same-day (city only)</label>
+      </div>
+      <button class="btn btn-outline btn-block btn-small">Clear filters</button>
+    </aside>
+
+    <div>
+      <div class="shop-toolbar">
+        <p class="result-count">46 listings across 6 categories</p>
+        <label>
+          Sort by
+          <select>
+            <option>Most ordered</option>
+            <option>Newest first</option>
+            <option>Price, low to high</option>
+            <option>Price, high to low</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card" id="vegetables">
+          <a href="product.html"><div class="product-image p-1"><span class="price-sticker">Rs. 55/kg</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Sunkoshi Vegetable Cooperative</p>
+            <h3><a href="product.html">Vine tomatoes</a></h3>
+            <p class="unit">sold by the kilo</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-2"><span class="price-sticker">Rs. 90/L</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Himal Dairy Collective</p>
+            <h3><a href="product.html">Fresh cow milk</a></h3>
+            <p class="unit">delivered chilled, daily</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card" id="grains">
+          <a href="product.html"><div class="product-image p-3"><span class="price-sticker">Rs. 750</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Terai Grain Growers</p>
+            <h3><a href="product.html">Jasmine rice, 5kg</a></h3>
+            <p class="unit">milled this week</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card" id="fruits">
+          <a href="product.html"><div class="product-image p-4"><span class="price-sticker">Rs. 180/kg</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Pokhara Orchard Union</p>
+            <h3><a href="product.html">Mustang apples</a></h3>
+            <p class="unit">crisp, late-season</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card" id="handicrafts">
+          <a href="product.html"><div class="product-image p-5"><span class="price-sticker">Rs. 420</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Kavre Women's Cooperative</p>
+            <h3><a href="product.html">Woven bamboo basket</a></h3>
+            <p class="unit">hand-woven, one at a time</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card" id="dairy">
+          <a href="product.html"><div class="product-image p-6"><span class="price-sticker">Rs. 210</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Chitwan Poultry Farmers</p>
+            <h3><a href="product.html">Free-range eggs, tray of 12</a></h3>
+            <p class="unit">collected this morning</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-7"><span class="price-sticker">Rs. 340</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Dang Pulses Cooperative</p>
+            <h3><a href="product.html">Red lentils, 2kg</a></h3>
+            <p class="unit">sun-dried, no additives</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card" id="tools">
+          <a href="product.html"><div class="product-image p-8"><span class="price-sticker">Rs. 1,250</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Ilam Tool Supply</p>
+            <h3><a href="product.html">Hand tiller, steel blade</a></h3>
+            <p class="unit">built to be repaired, not replaced</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-3"><span class="price-sticker">Rs. 130/kg</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Dolakha Millet Growers</p>
+            <h3><a href="product.html">Finger millet flour</a></h3>
+            <p class="unit">stone-ground</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-1"><span class="price-sticker">Rs. 40/kg</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Sunkoshi Vegetable Cooperative</p>
+            <h3><a href="product.html">Spinach, bunched</a></h3>
+            <p class="unit">cut this morning</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-6"><span class="price-sticker">Rs. 480</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Himal Dairy Collective</p>
+            <h3><a href="product.html">Farmhouse ghee, 500g</a></h3>
+            <p class="unit">small-batch, clarified slow</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="product.html"><div class="product-image p-5"><span class="price-sticker">Rs. 260</span></div></a>
+          <div class="product-body">
+            <p class="product-vendor">Kavre Women's Cooperative</p>
+            <h3><a href="product.html">Jute shopping bag</a></h3>
+            <p class="unit">stitched, not glued</p>
+            <a href="product.html" class="btn-link">Add to basket</a>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="pagination" aria-label="Pages">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Krishi<em>Bazaar</em></a>
+      <p>Run out of a collection centre in Dolalghat, grown into a valley-wide market day.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <a href="shop.html#vegetables">Vegetables</a>
+      <a href="shop.html#fruits">Fruits</a>
+      <a href="shop.html#grains">Grains &amp; pulses</a>
+      <a href="shop.html#dairy">Dairy &amp; eggs</a>
+      <a href="shop.html#handicrafts">Handicrafts</a>
+    </div>
+    <div class="footer-col">
+      <h3>Sell with us</h3>
+      <a href="#">Register a cooperative</a>
+      <a href="#">How fees work</a>
+      <a href="#">Become a delivery rider</a>
+    </div>
+    <div class="footer-col">
+      <h3>Your account</h3>
+      <a href="profile.html">Orders</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2027 Krishi Bazaar, Dolalghat.</p>
+    <p>Prices shown in Nepali rupees.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
